@@ -21,15 +21,17 @@ export const site = {
   url: SITE_URL,
   /** Company registration details. Each one is displayed only once filled in. */
   company: {
-    registeredOffice: "", // TODO(owner): registered office address, as on the certificate of incorporation.
+    registeredOffice: "B-23, Basement, Office No. 4, Sector-03, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301, India",
     cin: "", // TODO(owner): Corporate Identification Number (CIN).
     raLicence: "", // TODO(owner): MEA Recruiting Agent (RA) licence number.
   },
   contact: {
-    phone: "", // TODO(owner): verified phone number, e.g. "+91 …".
-    whatsapp: "", // TODO(owner): verified WhatsApp number in international format.
-    email: "", // TODO(owner): confirm the mailbox, e.g. "contact@aarohamoverseas.com", before adding it.
-    address: "", // TODO(owner): office address shown on the contact page.
+    phone: "+91 90972 72726",
+    whatsapp: "+91 90972 72726",
+    email: "contact@aarohamoverseas.com",
+    address: "B-23, Basement, Office No. 4, Sector-03, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301, India",
+    /** The same office address in parts, for structured data (search engines). */
+    postalAddress: { streetAddress: "B-23, Basement, Office No. 4, Sector-03", addressLocality: "Noida", addressRegion: "Uttar Pradesh", postalCode: "201301", addressCountry: "IN" },
     officeHours: "",
     mapUrl: "",
   },

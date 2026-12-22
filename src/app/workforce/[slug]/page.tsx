@@ -5,6 +5,7 @@ import { workforceIndex } from "@/data/workforce-index";
 import { industries } from "@/data/industries";
 import { roleImages } from "@/data/photography";
 import { RoleDetail } from "@/components/workforce/role-detail";
+import { JsonLd, breadcrumbs } from "@/components/shared/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import copy from "@/locales/workforce/en.json";
 
@@ -30,5 +31,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     return item ? [{ slug, title: item.title, image: roleImages[item.title] }] : [];
   });
   const relatedIndustries = industries.filter(item => role.industrySlugs.includes(item.slug)).map(({ slug, title }) => ({ slug, title }));
-  return <RoleDetail role={role} summary={summary.description} image={roleImages[role.title]} related={related} industries={relatedIndustries} translations={workforceRoleTranslations[slug]} />;
+  return <><JsonLd data={breadcrumbs([["Workforce Directory", "/workforce"], [role.title, `/workforce/${slug}`]])} /><RoleDetail role={role} summary={summary.description} image={roleImages[role.title]} related={related} industries={relatedIndustries} translations={workforceRoleTranslations[slug]} /></>;
 }

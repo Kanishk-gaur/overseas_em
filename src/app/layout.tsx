@@ -5,6 +5,7 @@ import { LocaleProvider } from "@/components/shared/locale-provider";
 import { LocaleMetadata } from "@/components/shared/locale-metadata";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { JsonLd } from "@/components/shared/json-ld";
 import "./globals.css";
 import "./editorial.css";
 import "./recruitment.css";
@@ -24,6 +25,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const structuredData = { "@context": "https://schema.org", "@type": "Organization", name: site.brandName, legalName: site.legalName, url: site.url, ...(site.company.registeredOffice ? { address: site.company.registeredOffice } : {}), slogan: site.tagline, ...(site.contact.email ? { email: site.contact.email } : {}), ...(site.contact.phone ? { telephone: site.contact.phone } : {}) };
-  return <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable} ${devanagari.variable}`}><body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} /><LocaleProvider><LocaleMetadata /><Header /><main id="main" tabIndex={-1}>{children}</main><Footer /></LocaleProvider></body></html>;
+  const sameAs = Object.values(site.social).filter(Boolean);
+  const organization = { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brandName, legalName: site.legalName, url: `${site.url}/`, logo: `${site.url}/icon.svg`, address: { "@type": "PostalAddress", ...site.contact.postalAddress }, slogan: site.tagline, ...(site.contact.email ? { email: site.contact.email } : {}), ...(site.contact.phone ? { telephone: site.contact.phone } : {}), ...(sameAs.length ? { sameAs } : {}) };
+  const website = { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.brandName, url: `${site.url}/`, inLanguage: "en", publisher: { "@id": `${site.url}/#organization` } };
+  return <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable} ${devanagari.variable}`}><body id="top"><JsonLd data={{ "@graph": [organization, website] }} /><LocaleProvider><LocaleMetadata /><Header /><main id="main" tabIndex={-1}>{children}</main><Footer /></LocaleProvider></body></html>;
 }

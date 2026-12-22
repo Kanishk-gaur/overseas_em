@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { countries } from "@/data/countries";
 import { countryAliases } from "@/data/recruitment";
 import { CountryPage } from "@/components/pages/detail-pages";
+import { JsonLd, breadcrumbs } from "@/components/shared/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!findItem(slug)) notFound();
-  return <CountryPage slug={slug} />;
+  const item = findItem(slug);
+  if (!item) notFound();
+  return <><JsonLd data={breadcrumbs([[item.name.en, `/countries/${item.slug}`]])} /><CountryPage slug={slug} /></>;
 }
 

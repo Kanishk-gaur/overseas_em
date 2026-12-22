@@ -14,6 +14,7 @@
     "i18n:certificates": "node scripts/i18n-certificates.mjs",
     "check:i18n": "npm run i18n:catalog --silent > /dev/null && node scripts/check-translations.mjs",
     "images:prepare": "node scripts/prepare-responsive-images.mjs",
+    "keywords": "node scripts/generate-keywords.mjs",
     "predev": "npm run images:prepare",
     "prebuild": "npm run i18n:check && npm run i18n:certificates && npm run images:prepare"
   },
